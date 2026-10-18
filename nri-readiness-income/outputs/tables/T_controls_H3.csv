@@ -1,0 +1,7 @@
+spec,N,same_lower,same_top,same_p,ctl_lower,ctl_top,ctl_p
+0 region + population,119,88,34,0.0,88,34,0.0
+1 + education,112,93,34,0.0,81,30,0.0002
+"2 + urbanisation, electricity, life expectancy",119,88,34,0.0,54,24,0.02
+"3 + investment, industry, resource rents",116,90,36,0.0001,84,41,0.0024
+4 + institutions,119,88,34,0.0,95,42,0.0006
+5 ALL,110,93,35,0.0,36,15,0.1001

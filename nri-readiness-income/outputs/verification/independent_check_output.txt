@@ -1,0 +1,56 @@
+
+===== indep.py =====
+2019 economies with published composite: 121; recon unscreened L vs published: max|diff| = 1.42e-14 (identity by construction)
+Content range 0.3..96.6 (should lie in 0..100)
+independent screened L2019 vs pipeline L2019: max|diff| = 7.11e-15 over 121
+
+MODEL 1 (independent)  N=119  R2 controls=0.554  R2 with L,L2=0.882
+  L=0.1003 (p=9.46e-07)  L2=-0.000460 (HC3 p=0.0059)  vertex=109.1
+  HC3 Wald joint L,L2: F=196.0
+  linear L=0.0488, R2=0.871
+  with PUBLISHED (unscreened) composite: R2=0.892, L2=-0.000497 p=0.0026; corr(screened,published)=0.9992
+  piecewise cut=58.79: lower 88% per 10 pts, top 34%  diff p=8.39e-05; n_top=40
+  top third income groups: {'High income': 39, 'Upper-middle income': 1}
+  Jarque-Bera p=0.310  skew=-0.11 kurt=3.65
+  Breusch-Pagan LM=27.14 p=0.001 (aux excludes y)
+  RESET(2,3) F=0.29 p=0.749
+  max VIF excl. L/L2 pair: 4.9; centred-L VIF: 2.3
+  10-fold CV R2 = 0.847
+  leave-one-out sign flips of L2: 0
+  bootstrap 95% CI L2: [-0.000764, -0.000148]
+
+===== indep2.py =====
+2019 economies with published composite: 121; recon unscreened L vs published: max|diff| = 1.42e-14 (identity by construction)
+Content range 0.3..96.6 (should lie in 0..100)
+independent screened L2019 vs pipeline L2019: max|diff| = 7.11e-15 over 121
+MODEL 2 (own rebuild, N=119, R2=0.900)
+   individuals      +0.0220 p=0.0000
+   trust            +0.0142 p=0.0441
+   access screened +0.0026 p=0.520
+   access UNSCREENED +0.0144 p=0.0077
+   affordability alone + region + pop R2=0.856  (corr afford-lnGDP 0.88)
+   H2 split N=117: digital +0.0202 p=0.0032; education +0.0042 p=0.2518
+
+H1 WITH ALL CONTROLS (own rebuild) N=110: L 0.0490 -> 0.0271 (HC3 p=0.0075); retained 55%; 31% per 10 pts; R2 0.931
+   Oster approx (Rmax=1.00): delta=1.64; beta*(delta=1)=0.0106
+   Oster approx (Rmax=1.00): delta=1.64; beta*(delta=1)=0.0106
+   Oster from region+pop baseline: delta=0.94
+   excluding urban/electricity/life-exp block: L 0.0455 p=3.68e-06 (58% per 10)
+   + ['tertiary_enrol']: L 0.0446 p=6.99e-25
+   + ['urban_share', 'electricity', 'life_exp']: L 0.0334 p=9.11e-11
+   + ['investment', 'industry_share', 'resource_rents']: L 0.0485 p=2.13e-34
+   + ['inst']: L 0.0606 p=1.30e-09
+
+HETEROSCEDASTICITY in Model 1: residual SD by readiness tercile: {'low': 0.467, 'mid': 0.307, 'top': 0.244}
+   residual SD by region: {'Africa': 0.538, 'Arab States': 0.497, 'Asia & Pacific': 0.256, 'CIS': 0.505, 'Europe': 0.229, 'The Americas': 0.27}
+   FGLS (weights from residual-variance model): L 0.0953 (p=2.2e-12), L2 -0.000424 (p=0.0004)
+   HC0: L2 p=0.0025;   HC1: L2 p=0.0036; HC3: L2 p=0.0059; classical: L2 p=0.0015
+   wild-bootstrap (null imposed) p for L2 = 0.0070
+
+MODEL 2 diagnostics: JB p=0.622; BP p=0.006
+
+===== indep3.py =====
+within-country share of variance in L (balanced, 115 economies, 5 editions): 0.030
+  unbalanced (137 economies): 0.026
+  adjacent corr: [np.float64(0.994), np.float64(0.988), np.float64(0.988), np.float64(0.992)]
+M5 N=115: dL 0.00594 p=0.0279; 1 SD of dL (4.97 pts) -> 3.0% extra cumulative growth; mean growth 7.1%

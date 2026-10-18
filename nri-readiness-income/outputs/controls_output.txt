@@ -1,0 +1,84 @@
+
+===== test_controls_all.py =====
+pre-period fill-ins from 2015-2016 (countries): {'tertiary_enrol': 14, 'investment': 2, 'industry_share': 2, 'resource_rents': 1, 'gov_effectiveness': 2, 'regulatory_quality': 2, 'control_corruption': 2}
+WGI internal consistency: mean pairwise r among 4 dimensions = 0.909
+
+Model 1 sample 119; dividing line L = 58.8
+coverage within sample: {'tertiary_enrol': 112, 'urban_share': 119, 'electricity': 119, 'life_exp': 119, 'investment': 116, 'industry_share': 119, 'resource_rents': 119, 'institutions': 119}
+complete cases with all controls: 110  (lost: ETH, JAM, JOR, NGA, PRY, SWZ, TTO, UGA, ZMB)
+   lost economies by income group: {'Lower middle income': 4, 'Low income': 2, 'Upper middle income': 2, 'High income': 1}
+
+====================================================================================================
+0. OVERLAP SCREEN: controls vs NRI 2019 sub-indices (|r| > 0.80 flagged)
+====================================================================================================
+  tertiary_enrol     strongest: individuals r=+0.79, sdg_contribution r=+0.78
+  urban_share        strongest: ind_digital r=+0.84, individuals r=+0.82  <-- overlap
+  electricity        strongest: sdg_contribution r=+0.77, individuals r=+0.76
+  life_exp           strongest: ind_digital r=+0.88, individuals r=+0.87  <-- overlap
+  investment         strongest: content r=-0.27, sdg_contribution r=-0.22
+  industry_share     strongest: content r=-0.28, businesses r=-0.23
+  resource_rents     strongest: content r=-0.36, businesses r=-0.29
+  institutions       strongest: trust r=+0.91, regulation r=+0.89  <-- overlap
+  correlation of readiness L with institutions: 0.91; with tertiary: 0.71
+  max VIF of readiness with all controls: 23.0
+
+====================================================================================================
+A. H1  LEVEL ASSOCIATION WITH PROGRESSIVE CONTROLS
+====================================================================================================
+                                          spec   N  L_same_sample  L_with_controls            p retained     L2_p      joint_p  R2_controls  R2_with_L
+                         0 region + population 119         0.0488           0.0488 1.416076e-78     100% 0.005009 5.502122e-37        0.554      0.882
+                                 1 + education 112         0.0494           0.0444 1.239117e-39      90% 0.003696 3.870734e-23        0.667      0.893
+2 + urbanisation, electricity, life expectancy 119         0.0488           0.0362 9.743304e-14      74% 0.392916 8.644842e-10        0.852      0.904
+      3 + investment, industry, resource rents 116         0.0486           0.0483 3.637812e-79      99% 0.013698 7.698064e-35        0.599      0.913
+                              4 + institutions 119         0.0488           0.0625 2.312567e-13     128% 0.023196 3.426181e-12        0.810      0.883
+                                         5 ALL 110         0.0490           0.0271 6.270985e-03      55% 0.369827 1.852498e-02        0.923      0.933
+  all controls, linear L: bootstrap 95% CI [0.0095, 0.0437], leave-one-out sign flips 0
+  per 10 points with all controls: 31% (vs 63% same sample without)
+  Oster (all controls): beta 0.0554 (R2 0.814) -> 0.0271 (R2 0.931); Rmax 1.000: delta = 1.64; bias-adjusted beta (delta=1) = 0.0106
+  Oster (all controls): beta 0.0554 (R2 0.814) -> 0.0271 (R2 0.931); Rmax 1.000: delta = 1.64; bias-adjusted beta (delta=1) = 0.0106
+
+====================================================================================================
+B. H2  INDIVIDUALS (AND ITS DIGITAL COMPONENT) WITH PROGRESSIVE CONTROLS
+====================================================================================================
+                                          spec   N  individuals  p_ind  digital  p_dig  education  p_edu
+                         0 region + population 117       0.0230 0.0000   0.0202 0.0025     0.0042 0.2490
+                                 1 + education 110       0.0198 0.0184   0.0181 0.0099     0.0012 0.8288
+2 + urbanisation, electricity, life expectancy 117       0.0158 0.0179   0.0132 0.1308     0.0041 0.2522
+      3 + investment, industry, resource rents 114       0.0181 0.0001   0.0177 0.0020     0.0024 0.4975
+                              4 + institutions 117       0.0225 0.0001   0.0200 0.0028     0.0040 0.2666
+                                         5 ALL 108       0.0034 0.6054   0.0063 0.4259    -0.0021 0.7026
+  all controls, Individuals: bootstrap 95% CI [-0.0102, 0.0114], sign flips 4
+  all controls, digital component: bootstrap 95% CI [-0.0078, 0.0179], sign flips 0
+  other sub-indices significant at 5% with all controls: ['trust']
+
+====================================================================================================
+C. H3  DIFFERENCE ACROSS READINESS GROUPS WITH PROGRESSIVE CONTROLS
+====================================================================================================
+                                          spec   N  same_lower  same_top  same_p  ctl_lower  ctl_top  ctl_p
+                         0 region + population 119          88        34  0.0000         88       34 0.0000
+                                 1 + education 112          93        34  0.0000         81       30 0.0002
+2 + urbanisation, electricity, life expectancy 119          88        34  0.0000         54       24 0.0200
+      3 + investment, industry, resource rents 116          90        36  0.0001         84       41 0.0024
+                              4 + institutions 119          88        34  0.0000         95       42 0.0006
+                                         5 ALL 110          93        35  0.0000         36       15 0.1001
+  fully interacted (N=110): lower 33%, top 18%, difference p = 0.7119
+  separate regression, lower two-thirds (N=70, k=15): 33% per 10 points (p=0.0287)
+  separate regression, top third (N=40, k=14): 18% per 10 points (p=0.5764)
+  development controls explain 84% of readiness in the lower two-thirds
+  development controls explain 86% of readiness in the top third
+
+====================================================================================================
+VERDICTS AGAINST THE DECISION RULES SPECIFIED BEFORE ESTIMATION
+====================================================================================================
+  H1: joint p = 0.01852, linear L = 0.0271 (p = 0.006271) -> SURVIVES
+  H2: Individuals p = 0.6054, digital p = 0.4259 -> see bootstrap/LOO lines above
+  H3: pooled p = 0.1001, fully interacted p = 0.7119 -> STAYS DESCRIPTIVE
+
+====================================================================================================
+POST HOC (NOT SPECIFIED IN ADVANCE): all controls except urbanisation, electricity, life expectancy
+====================================================================================================
+  Motivation: that block produced nearly all the attenuation, is the most plausibly caused by income,
+  and correlates 0.72-0.88 with the digital component of Individuals.
+  H1 linear L 0.0459 (p=7.91e-07), retained 93%, 58% per 10 points (N=108)
+  H2 digital 0.0168 (p=0.0102); education -0.0005 (p=0.9260)
+  H3 lower 68%, top 29%, p=0.0083

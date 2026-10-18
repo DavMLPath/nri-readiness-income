@@ -1,0 +1,193 @@
+
+====================================================================================================
+STEP 1  LOAD RAW DATA
+====================================================================================================
+2023: 790 exact zeros and 0 missing cells (missing values coded as 0); edition flagged unreliable
+2019: 121 economies, 62 indicators
+2020: 134 economies, 60 indicators
+2021: 130 economies, 60 indicators
+2022: 131 economies, 58 indicators
+2023: 134 economies, 58 indicators
+2024: 133 economies, 54 indicators
+2025: 127 economies, 53 indicators
+
+====================================================================================================
+STEP 2  CONSTRUCT SCREEN: indicator overlap with the outcomes
+====================================================================================================
+code_2019                       name_2020  r_with_2020   n
+     v111                  Mobile tariffs        1.000 121
+     v112                  Handset prices        1.000 121
+     v414 Labor productivity per employee        0.977 108
+     v423               Income inequality        0.990 107
+
+excluded indicators by edition:
+id     name                                 
+1.1.1  Mobile tariffs                           2019,2020,2021,2022,2023,2024,2025
+1.1.2  Handset prices                           2019,2020,2021,2022,2023,2024,2025
+4.1.2  Domestic market scale                                             2024,2025
+4.1.4  Domestic market size                                              2022,2023
+       Growth rate of GDP per person engaged                                  2021
+       Labor productivity per employee                                   2019,2020
+4.2.3  Income inequality                        2019,2020,2021,2022,2023,2024,2025
+
+10 indicators most correlated with log GDP per capita (2020 edition), for inspection:
+   id                                 name  r_ln_gdp  excluded
+2.1.1                       Internet users     0.931     False
+4.1.4      Labor productivity per employee     0.910      True
+1.2.4              Mobile apps development     0.903     False
+1.1.3                      Internet access     0.902     False
+4.3.1    SDG 3: Good Health and Well-Being     0.869     False
+1.1.2                       Handset prices     0.868      True
+3.1.1              Secure Internet servers     0.864     False
+3.3.3 Availability of local online content     0.851     False
+4.2.4     Healthy life expectancy at birth     0.844     False
+2.1.3       Use of virtual social networks     0.833     False
+
+====================================================================================================
+STEP 3  VERIFY AGGREGATION RULE (sub-index = mean of available indicator scores)
+====================================================================================================
+ edition       sub_index   n  max_abs_diff
+    2020          access 134      0.000000
+    2020         economy 134      0.000000
+    2020 quality_of_life 134      0.000000
+    2021          access 130      0.000000
+    2021         economy 130      0.000000
+    2021 quality_of_life 130      0.000000
+    2022          access 131      0.000000
+    2022         economy 131      0.000000
+    2022 quality_of_life 131      0.000000
+    2023          access 134     13.577070
+    2023         economy 134     11.022516
+    2023 quality_of_life 134     43.673214
+    2024          access 133      0.000000
+    2024         economy 133      0.000000
+    2024 quality_of_life 133      8.028693
+    2025          access 127      0.000000
+    2025         economy 127      0.000000
+    2025 quality_of_life 127      7.767658
+Rule reproduces published values exactly except: 2023 (missing coded as 0), and Quality of Life in 2024-2025 (published values depart from the mean of the listed indicators; undocumented adjustment by the publisher).
+
+====================================================================================================
+STEP 4  BUILD CLEAN SUB-INDICES 2019-2025
+====================================================================================================
+2019: reconstructed composite vs published, max |diff| = 0.0000
+year
+2019    121
+2020    134
+2021    130
+2022    131
+2024    133
+2025    127
+missing sub-index cells: 0
+
+====================================================================================================
+STEP 5  STRUCTURE OF THE INDEX
+====================================================================================================
+within-country share of variance of L = 0.0259 (n=129)
+adjacent-edition correlations of L: [0.994, 0.991, 0.994, 0.988, 0.992]
+2019 sub-indices: mean pairwise r 0.731 (range 0.46-0.92); PC1 share 0.757; eigenvalues [np.float64(9.16), np.float64(0.99), np.float64(0.48)] vs permutation 95th [np.float64(1.71), np.float64(1.5), np.float64(1.37)]
+Mundlak chi2(12) = 647.2, p = 8.51e-131 (137 economies, 640 obs); two-way FE: 1 of 12 significant
+
+====================================================================================================
+STEP 6  MODELS
+====================================================================================================
+
+M1 level: ln GDPpc 2024 ~ L2019 + L2019^2 + region + ln pop
+  N=119 R2=0.882 adjR2=0.874 CV=0.860 | RESET p=0.458 JB p=0.310 BP p=0.001 regionANOVA p=1.000
+    L                  +0.10030  p=0.0000  boot[+0.06130,+0.13577]  flips=0  ROBUST
+    L2                 -0.00046  p=0.0050  boot[-0.00076,-0.00013]  flips=0  ROBUST
+  controls-only R2 0.554 -> 0.882; F(2,110) = 153.5; vertex L = 109.1, max L = 82.9
+  split at L=58.8: lower 79 +88% [68,111], top 40 +34% [19,50], diff p=0.0000
+  sensitivity: median 79% vs 40% (p=0.0150); 75th 88% vs 42% (p=0.0044)
+
+M2 decomposition: ln GDPpc 2024 ~ 12 sub-indices 2019 + region + ln pop
+  N=119 R2=0.900 adjR2=0.882 CV=0.847 | RESET p=0.195 JB p=0.622 BP p=0.006 regionANOVA p=1.000 maxVIF=10.6
+    access             +0.00257  p=0.5188  boot[-0.00412,+0.01020]  flips=0  
+    content            +0.00130  p=0.8538  boot[-0.01095,+0.01374]  flips=3  
+    future_tech        +0.00730  p=0.1096  boot[-0.00053,+0.01588]  flips=0  
+    individuals        +0.02200  p=0.0000  boot[+0.01175,+0.03093]  flips=0  ROBUST
+    businesses         -0.00198  p=0.7617  boot[-0.01413,+0.00918]  flips=1  
+    governments        +0.00195  p=0.6853  boot[-0.00785,+0.01020]  flips=0  
+    trust              +0.01418  p=0.0415  boot[+0.00136,+0.02763]  flips=0  ROBUST
+    regulation         -0.00445  p=0.6233  boot[-0.02034,+0.00985]  flips=0  
+    inclusion          +0.00060  p=0.9171  boot[-0.00978,+0.01171]  flips=10  
+    economy            +0.00050  p=0.9032  boot[-0.00643,+0.00800]  flips=6  
+    quality_of_life    +0.00003  p=0.9939  boot[-0.00734,+0.00810]  flips=52  
+    sdg_contribution   +0.00776  p=0.1115  boot[-0.00163,+0.01785]  flips=0  
+
+M3a averaged: mean ln GDPpc ~ mean L + L^2 + region + ln pop
+  N=137 R2=0.882 adjR2=0.875 CV=0.866 | RESET p=0.384 JB p=0.002 BP p=0.006 regionANOVA p=1.000
+    L                  +0.09082  p=0.0000  boot[+0.05470,+0.12688]  flips=0  ROBUST
+    L2                 -0.00032  p=0.0475  boot[-0.00064,-0.00001]  flips=0  ROBUST
+
+M3b averaged: mean ln GDPpc ~ 12 mean sub-indices + region + ln pop
+  N=137 R2=0.911 adjR2=0.898 CV=0.880 | RESET p=0.944 JB p=0.410 BP p=0.109 regionANOVA p=1.000 maxVIF=13.4
+    access             +0.00127  p=0.8273  boot[-0.00765,+0.01200]  flips=2  
+    content            +0.00447  p=0.3910  boot[-0.00560,+0.01469]  flips=0  
+    future_tech        +0.00676  p=0.1428  boot[-0.00169,+0.01637]  flips=0  
+    individuals        +0.01886  p=0.0014  boot[+0.00799,+0.02940]  flips=0  ROBUST
+    businesses         +0.00046  p=0.9479  boot[-0.01166,+0.01462]  flips=14  
+    governments        -0.00232  p=0.7166  boot[-0.01555,+0.00868]  flips=1  
+    trust              +0.02615  p=0.0001  boot[+0.01307,+0.03684]  flips=0  ROBUST
+    regulation         -0.00338  p=0.6040  boot[-0.01491,+0.00812]  flips=0  
+    inclusion          -0.00415  p=0.4668  boot[-0.01422,+0.00665]  flips=0  
+    economy            -0.00498  p=0.2961  boot[-0.01344,+0.00314]  flips=0  
+    quality_of_life    -0.00004  p=0.9934  boot[-0.00776,+0.00823]  flips=55  
+    sdg_contribution   +0.00965  p=0.0845  boot[-0.00073,+0.02023]  flips=0  
+
+M4 inequality: ln Gini 2018-24 ~ 12 mean sub-indices + region + ln pop
+  N=114 R2=0.601 adjR2=0.526 CV=0.402 | RESET p=0.436 JB p=0.630 BP p=0.937 regionANOVA p=1.000 maxVIF=14.6
+    access             -0.00234  p=0.2728  boot[-0.00614,+0.00124]  flips=0  
+    content            -0.00046  p=0.8432  boot[-0.00450,+0.00412]  flips=4  
+    future_tech        +0.00333  p=0.1364  boot[-0.00083,+0.00717]  flips=0  
+    individuals        +0.00754  p=0.0185  boot[+0.00246,+0.01349]  flips=0  ROBUST
+    businesses         -0.00326  p=0.2160  boot[-0.00812,+0.00127]  flips=0  
+    governments        -0.00119  p=0.5469  boot[-0.00476,+0.00291]  flips=0  
+    trust              -0.00139  p=0.6010  boot[-0.00643,+0.00353]  flips=0  
+    regulation         +0.00173  p=0.4750  boot[-0.00231,+0.00692]  flips=0  
+    inclusion          +0.00058  p=0.7845  boot[-0.00339,+0.00451]  flips=2  
+    economy            -0.00220  p=0.2836  boot[-0.00629,+0.00108]  flips=0  
+    quality_of_life    -0.00276  p=0.2766  boot[-0.00714,+0.00198]  flips=0  
+    sdg_contribution   +0.00155  p=0.4874  boot[-0.00258,+0.00582]  flips=0  
+  region-only R2 0.502; missing Gini {'n': 23, 'by_region': {'Arab States': 8, 'Africa': 7, 'Asia & Pacific': 4, 'The Americas': 2, 'CIS': 1, 'Europe': 1}, 'by_income': {'High income': 10, 'Lower middle income': 8, 'Upper middle income': 5}}
+
+M5 growth: dln GDPpc 2019-24 ~ dL 2019-25 + ln y2019 + L2019 + region + ln pop
+  N=115 R2=0.302 adjR2=0.242 CV=0.135 | RESET p=0.856 JB p=0.461 BP p=0.018 regionANOVA p=1.000
+    dL                 +0.00594  p=0.0258  boot[+0.00067,+0.01070]  flips=0  ROBUST
+    lny0               -0.01550  p=0.4612  boot[-0.05319,+0.02528]  flips=0  
+    L0                 +0.00018  p=0.8937  boot[-0.00249,+0.00258]  flips=4  
+  CV R2 controls 0.138 -> with dL 0.176 (gain positive in 50/50 splits); permutation p(dL) = 0.0240
+  one-sd (4.97 pts) larger gain -> +3.0% cumulative growth; mean growth 7.1%
+      gdp       nri   N      dL       p
+2019-2024 2019-2024 115 0.00576 0.08238
+2019-2025 2019-2025 114 0.00780 0.01311
+2020-2024 2020-2024 126 0.00990 0.00115
+2021-2024 2021-2025 123 0.00792 0.00001
+
+====================================================================================================
+STEP 7  ROBUSTNESS OF MODEL 1
+====================================================================================================
+ nri  gdp   N     R2      L2   p_L2  eff_p10  eff_p90
+2019 2022 119 0.8819 -0.0004 0.0129 103.2868  41.1453
+2019 2023 119 0.8822 -0.0004 0.0076 104.1546  38.4336
+2019 2024 119 0.8825 -0.0005 0.0050 104.8607  36.5196
+2019 2025 117 0.8841 -0.0005 0.0048 103.7193  34.8951
+2020 2022 132 0.8846 -0.0003 0.0686 102.3342  46.0337
+2020 2023 132 0.8851 -0.0004 0.0443 103.9446  42.9680
+2020 2024 132 0.8852 -0.0004 0.0328 104.9835  40.9903
+2020 2025 130 0.8859 -0.0004 0.0289 103.9636  39.5084
+2021 2022 130 0.8937 -0.0005 0.0047 123.9568  45.4771
+2021 2023 130 0.8943 -0.0005 0.0023 125.7091  42.2592
+2021 2024 130 0.8943 -0.0005 0.0015 126.6351  40.2658
+2021 2025 128 0.8946 -0.0005 0.0015 124.6440  38.9554
+2022 2023 131 0.8808 -0.0004 0.0385 117.3511  53.6418
+2022 2024 131 0.8810 -0.0005 0.0280 118.2996  51.4032
+2022 2025 129 0.8813 -0.0005 0.0256 117.4616  49.7242
+within-region slope +0.0489 (p=2.88e-68), R2 0.691; region joint in M1 F=1.04 p=0.398
+Impact-excluded L: R2 0.878, L2 -0.000331 p=0.0339
+forward {'N': 115, 'R2': np.float64(0.8944896627363523), 'CV': np.float64(0.8794689041721814)} | backward {'N': 115, 'R2': np.float64(0.8513471413725116), 'CV': np.float64(0.8270286529494759)}
+
+====================================================================================================
+STEP 8  WRITE OUTPUTS
+====================================================================================================
+written: ['T_M1_core.csv', 'T_M1_timing_matrix.csv', 'T_M5_windows.csv', 'T_aggregation_rule_check.csv', 'T_clean_subindices_2019_2025.csv', 'T_coefficients.csv', 'T_descriptives_M1.csv', 'T_model_fit_and_diagnostics.csv', 'T_screen_all_indicators.csv'] key_numbers.json

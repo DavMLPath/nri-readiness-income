@@ -1,0 +1,203 @@
+
+===== s4.py =====
+== 4.1 coverage
+{2019: 121, 2020: 134, 2021: 130, 2022: 131, 2023: 134, 2024: 133, 2025: 127}
+union of used editions 139  union incl 2023 139
+== zeros/blanks per edition
+2019 zeros 111 blank 769 indicators 62
+2020 zeros 86 blank 807 indicators 60
+2021 zeros 88 blank 816 indicators 60
+2022 zeros 83 blank 684 indicators 58
+2023 zeros 790 blank 0 indicators 58
+2024 zeros 71 blank 656 indicators 54
+2025 zeros 74 blank 706 indicators 53
+== code meaning changes 2021-2025
+{2021: 61, 2022: 58, 2023: 58, 2024: 54, 2025: 53}
+common codes 53 changed 53
+   1.1.1 Mobile tariffs | 1.1.1rank
+   1.1.2 Handset prices | 1.1.2rank
+   1.1.3 Internet access | FTTH/building Internet subscriptions | 1.1.3rank
+   1.1.4 SMS sent by population 15-69 | Population covered by at least a 3G mobile network | 1.1.4rank
+   1.1.5 Population covered by at least a 3G mobile network | International Internet bandwidth | 1.1.5rank
+   1.1.6 International Internet bandwidth | Internet access in schools | 1.1.6rank
+   1.2.1 GitHub commits | 1.2.1rank
+   1.2.2 Wikipedia edits | Internet domain registrations | 1.2.2rank
+   1.2.3 Internet domain registrations | Mobile apps development | 1.2.3rank
+   1.2.4 Mobile apps development | AI scientific publications | 1.2.4rank
+   1.3.1 Adoption of emerging technologies | 1.3.1rank
+   1.3.2 Investment in emerging technologies | 1.3.2rank
+   1.3.3 Robot density | 1.3.3rank
+   1.3.4 Computer software spending | 1.3.4rank
+   2.1.1 Active mobile broadband subscriptions | Active Mobile Broadband Subscriptions Count | Mobile broadband internet traffic within the country | 2.1.1rank
+   2.1.2 ICT skills | ICT skills in the education system | 2.1.2rank
+   2.1.3 Use of virtual social networks | Use of virtual social networks  | 2.1.3rank
+   2.1.4 Tertiary enrollment | Adult literacy rate | 2.1.4rank
+   2.1.5 Adult literacy rate | AI talent concentration | 2.1.5rank
+   2.2.1 Firms with website | 2.2.1rank
+   2.2.2 GERD financed by business enterprise | Number of venture capital deals invested in AI | 2.2.2rank
+   2.2.3 Professionals | Knowledge intensive employment | Annual investment in telecommunication services | 2.2.3rank
+   2.2.4 Technicians and associate professionals | Annual investment in telecommunication services | Public cloud computing market scale | 2.2.4rank
+   2.3.1 Government online services | 2.3.1rank
+   2.3.2 Publication and use of open data | 2.3.2rank
+   2.3.3 Government promotion of investment in emerging technologies | Government promotion of emerging technologies | 2.3.3rank
+   2.3.4 R&D expenditure by governments and higher education | 2.3.4rank
+   3.1.1 Secure Internet servers | 3.1.1rank
+   3.1.2 Cybersecurity | 3.1.2rank
+   3.1.3 Online access to financial account | 3.1.3rank
+   3.1.4 Internet shopping | 3.1.4rank
+   3.2.1 Regulatory quality | 3.2.1rank
+   3.2.2 ICT regulatory environment | 3.2.2rank
+   3.2.3 Legal framework's adaptability to emerging technologies | Regulation of emerging technologies | 3.2.3rank
+   3.2.4 e-commerce legislation | E-commerce legislation | 3.2.4rank
+   3.2.5 Privacy protection by law content | 3.2.5rank
+   3.3.1 E-Participation | 3.3.1rank
+   3.3.2 Socioeconomic gap in use of digital payments | 3.3.2rank
+   3.3.3 Availability of local online content | 3.3.3rank
+   3.3.4 Gender gap in Internet use | 3.3.4rank
+   4.1.1 High-tech and medium-high-tech manufacturing | ICT patent applications | 4.1.1rank
+   4.1.2 High-tech exports | Domestic market scale | 4.1.2rank
+   4.1.3 PCT patent applications | Prevalence of gig economy | 4.1.3rank
+   4.1.4 Growth rate of GDP per person engaged | Domestic market size | ICT services exports | 4.1.4rank
+   4.2.1 Happiness | Happiness  | 4.2.1rank
+   4.2.2 Freedom to make life choices | 4.2.2rank
+   4.2.3 Income inequality | 4.2.3rank
+   4.2.4 Healthy life expectancy at birth | 4.2.4rank
+   4.3.1 SDG 3: Good Health and Well-Being | 4.3.1rank
+   4.3.2 SDG 4: Quality Education | 4.3.2rank
+   4.3.3 Females employed with advanced degrees | SDG 5: Women's economic opportunity | 4.3.3rank
+   4.3.4 SDG 7: Affordable and Clean Energy | 4.3.4rank
+   4.3.5 SDG 11: Sustainable Cities and Communities | 4.3.5rank
+
+===== names.py =====
+common 53 changed (normalized names) 25
+   1.1.3 Internet access | FTTH/building Internet subscriptions
+   1.1.4 SMS sent by population 15-69 | Population covered by at least a 3G mobile network
+   1.1.5 Population covered by at least a 3G mobile network | International Internet bandwidth
+   1.1.6 International Internet bandwidth | Internet access in schools
+   1.2.2 Wikipedia edits | Internet domain registrations
+   1.2.3 Internet domain registrations | Mobile apps development
+   1.2.4 Mobile apps development | AI scientific publications
+   2.1.1 Active mobile broadband subscriptions | Active Mobile Broadband Subscriptions Count | Mobile broadband internet traffic within the country
+   2.1.2 ICT skills | ICT skills in the education system
+   2.1.4 Tertiary enrollment | Adult literacy rate
+   2.1.5 Adult literacy rate | AI talent concentration
+   2.2.2 GERD financed by business enterprise | Number of venture capital deals invested in AI
+   2.2.3 Professionals | Knowledge intensive employment | Annual investment in telecommunication services
+   2.2.4 Technicians and associate professionals | Annual investment in telecommunication services | Public cloud computing market scale
+   2.3.2 Publication and use of open data | Data Capabilities
+   2.3.3 Government promotion of investment in emerging technologies | Government promotion of emerging technologies
+   2.3.4 R&D expenditure by governments and higher education | Gross expenditure on R&D
+   3.2.3 Legal framework's adaptability to emerging technologies | Regulation of emerging technologies
+   3.3.3 Availability of local online content | Gender gap in Internet use
+   3.3.4 Gender gap in Internet use | Rural gap in use of digital payments
+   4.1.1 High-tech and medium-high-tech manufacturing | ICT patent applications
+   4.1.2 High-tech exports | Domestic market scale
+   4.1.3 PCT patent applications | Prevalence of gig economy | Technology-enabled work flexibility
+   4.1.4 Growth rate of GDP per person engaged | Domestic market size | ICT services exports
+   4.3.3 Females employed with advanced degrees | SDG 5: Women's economic opportunity
+
+===== screen.py =====
+                                        min   max  count
+name                                                    
+Domestic market scale                  0.41  0.41      2
+Domestic market size                   0.45  0.45      1
+Growth rate of GDP per person engaged -0.30 -0.30      1
+Handset prices                         0.85  0.89      6
+Income inequality                      0.38  0.45      6
+Labor productivity per employee        0.90  0.91      2
+Mobile tariffs                         0.79  0.86      6
+      ed     id            name     r    n
+15  2019  2.1.1  Internet users  0.92  119
+76  2020  2.1.1  Internet users  0.93  132
+                                                              min   max
+name                                                                   
+Internet users                                               0.92  0.93
+Labor productivity per employee                              0.90  0.91
+Internet access                                              0.88  0.90
+Mobile apps development                                      0.63  0.90
+Wikipedia edits                                              0.79  0.90
+Handset prices                                               0.85  0.89
+Use of virtual social networks                               0.80  0.89
+SDG 3: Good Health and Well-Being                            0.83  0.89
+Secure Internet servers                                      0.77  0.87
+Availability of local online content                         0.84  0.86
+Knowledge intensive employment                               0.86  0.86
+Mobile tariffs                                               0.79  0.86
+Online access to financial account                           0.46  0.85
+Healthy life expectancy at birth                             0.81  0.85
+Regulatory quality                                           0.78  0.83
+Internet shopping                                            0.66  0.82
+Internet access in schools                                   0.77  0.82
+?                                                           -0.00  0.82
+Adoption of emerging technologies                            0.64  0.81
+PCT patent applications                                      0.59  0.80
+Legal framework's adaptability to emerging technologies      0.56  0.80
+Ease of doing business                                       0.75  0.79
+Tertiary enrollment                                          0.76  0.79
+Happiness                                                    0.76  0.79
+Cybersecurity                                                0.53  0.79
+Females employed with advanced degrees                       0.79  0.79
+Technicians and associate professionals                      0.77  0.79
+Professionals                                                0.75  0.78
+Government online services                                   0.70  0.78
+Firms with website                                           0.69  0.78
+E-Participation                                              0.67  0.77
+SDG 11: Sustainable Cities and Communities                   0.57  0.77
+Business use of digital tools                                0.64  0.76
+Active mobile-broadband subscriptions                        0.74  0.76
+SDG 7: Affordable and Clean Energy                           0.33  0.76
+ICT skills                                                   0.73  0.75
+Regulation of emerging technologies                          0.73  0.75
+SDG 5: Gender Equality                                       0.57  0.74
+SDG 4: Quality Education                                     0.32  0.74
+ICT PCT patent applications                                  0.30  0.74
+Fixed-broadband subscriptions                                0.71  0.74
+Adult literacy rate                                          0.71  0.74
+Computer software spending                                   0.54  0.73
+Data Capabilities                                            0.72  0.72
+4G mobile network coverage                                   0.67  0.72
+International Internet bandwidth                             0.31  0.71
+Socioeconomic gap in use of digital payments                 0.64  0.71
+Population covered by at least a 3G mobile network           0.39  0.71
+ICT regulatory environment                                   0.44  0.71
+Privacy protection by law content                            0.20  0.69
+GitHub commits                                               0.65  0.69
+ICT skills in the education system                           0.52  0.69
+Technology-enabled work flexibility                          0.68  0.68
+Government promotion of investment in emerging technologies  0.62  0.68
+GERD financed by business enterprise                         0.65  0.66
+Publication and use of open data                             0.65  0.66
+Medium and high-tech industry                                0.64  0.65
+Gender gap in Internet use                                   0.56  0.64
+Internet domain registrations                                0.38  0.62
+AI scientific publications                                   0.04  0.62
+ICT patent applications                                      0.58  0.61
+High-tech and medium-high-tech manufacturing                 0.59  0.61
+Investment in emerging technologies                          0.58  0.61
+Public cloud computing market scale                          0.56  0.59
+High-tech exports                                            0.29  0.59
+Robot density                                                0.53  0.59
+Prevalence of gig economy                                    0.56  0.58
+R&D expenditure by governments and higher education          0.47  0.56
+Gross expenditure on R&D                                     0.56  0.56
+GERD performed by business enterprise                        0.52  0.55
+R&D expenditure by businesses                                0.54  0.54
+AI talent concentration                                     -0.05  0.52
+E-commerce legislation                                       0.47  0.48
+Rural gap in use of digital payments                         0.15  0.46
+e-commerce legislation                                       0.44  0.46
+Number of venture capital deals invested in AI               0.32  0.45
+Domestic market size                                         0.45  0.45
+Income inequality                                            0.38  0.45
+Freedom to make life choices                                 0.22  0.44
+Annual investment in telecommunication services              0.39  0.44
+Government promotion of emerging technologies                0.40  0.44
+Domestic market scale                                        0.41  0.41
+ICT services exports                                         0.27  0.40
+SDG 5: Women's economic opportunity                          0.32  0.33
+Mobile broadband internet traffic within the country         0.23  0.28
+Active Mobile Broadband Subscriptions Count                  0.16  0.16
+FTTH/building Internet subscriptions                         0.12  0.14
+SMS sent by population 15-69                                 0.05  0.05
+Active mobile broadband subscriptions                        0.01  0.01
+Growth rate of GDP per person engaged                       -0.30 -0.30
